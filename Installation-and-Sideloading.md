@@ -32,6 +32,6 @@ The app appears on your home screen immediately.
 
 ## Things worth knowing
 
-Sideloaded apps live in the developer slot, so installing a different sideloaded app replaces Moonfin. To update, repeat the steps above with the newer `.zip`; your settings are preserved.
+Sideloaded apps live in the developer slot, so installing a different sideloaded app replaces Moonfin. To update, repeat the steps above with the newer `.zip`, and your settings are preserved.
 
-Enabling Developer Mode restarts the device. If the remote sequence does not take, make sure you are on the Roku home screen with nothing focused before starting it.
+Enabling Developer Mode restarts the device. If the remote sequence doesn't take, make sure you're on the Roku home screen with nothing focused before starting it.

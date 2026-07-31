@@ -8,7 +8,7 @@ Notes for working on the Moonfin Roku codebase. For build commands, see [Buildin
 - Built with the `brighterscript` compiler (`bsc`) through `npm run build`.
 - Linted with `@rokucommunity/bslint` and formatted according to `bsfmt.json`.
 - Target resolution is FHD, 1920x1080.
-- UI changes should be tested on real Roku hardware when possible. The emulator does not reproduce focus and animation behavior faithfully.
+- UI changes should be tested on real Roku hardware when possible. The emulator doesn't reproduce focus and animation behavior faithfully.
 
 ## Project structure
 
@@ -33,7 +33,7 @@ Notes for working on the Moonfin Roku codebase. For build commands, see [Buildin
 
 ## Translations
 
-Translations are managed in Weblate at [translate.moonfin.io](https://translate.moonfin.io/engage/roku/), which owns the contents of `locale/`. Edit strings there rather than by hand so contributions are not overwritten on the next sync.
+Translations are managed in Weblate at [translate.moonfin.io](https://translate.moonfin.io/engage/roku/), which owns the contents of `locale/`. Edit strings there rather than by hand so contributions aren't overwritten on the next sync.
 
 ## Contributing
 

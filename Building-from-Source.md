@@ -35,7 +35,7 @@ Install that zip through the Developer Mode web interface, see [Installation and
 
 ## Deploying to a device
 
-`roku-deploy` is included as a dev dependency, so you can push a build straight to a Roku on your network instead of uploading it by hand. It reads your device IP and developer password from its own config; see the [roku-deploy documentation](https://github.com/rokucommunity/roku-deploy) for the options.
+`roku-deploy` is included as a dev dependency, so you can push a build straight to a Roku on your network instead of uploading it by hand. It reads your device IP and developer password from its own config, see the [roku-deploy documentation](https://github.com/rokucommunity/roku-deploy) for the options.
 
 ## Configuration files
 
