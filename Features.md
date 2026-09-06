@@ -2,6 +2,13 @@
 
 Moonfin for Roku builds on the foundation of the official Jellyfin Roku client with targeted UI and UX improvements for the living room. Seerr setup has its own page, see [Seerr Setup](Seerr-Setup).
 
+## Setup wizard
+
+- New installs start with a setup wizard, asking where you want the navigation bar, which media bar style you like, whether you prefer classic or modern home rows, and which detail screen style suits you, in that order.
+- Each question shows a preview drawn from your own library artwork rather than describing the option in words.
+- It only asks what you have not already answered, so an answer that came down from your server profile or that you chose on this device is skipped, and a second Roku on the same account usually sees nothing.
+- A short tour follows the questions, and only appears alongside a real question rather than standing between you and the app.
+
 ## Cross-server content playback
 
 - **Unified library support** so content from multiple Jellyfin servers plays seamlessly in one app.
@@ -12,9 +19,10 @@ Moonfin for Roku builds on the foundation of the official Jellyfin Roku client w
 
 Moonfin is the first Roku client with native Seerr support, and it works with both Seerr and Jellyseerr servers. Setup goes through the [Moonfin server plugin](https://github.com/Moonfin-Client/Plugin), see [Seerr Setup](Seerr-Setup).
 
+- Seerr lives inside the normal detail screen, with its rows and tabs alongside everything else, rather than in a separate screen of its own.
 - Browse trending, popular, and recommended movies and shows, filtered by genre, studio, network, or keyword.
-- Request content in HD or 4K directly from your Roku, with smart season selection for shows.
-- View all your pending, approved, and available requests.
+- Request content in HD or 4K directly from your Roku, with smart season selection for shows, all through one dialog rather than a chain of screens.
+- A requests and issues screen with status chips, showing what you have asked for and where each request stands.
 - Seerr home rows for trending, popular, upcoming, and your recent requests.
 - Optional NSFW content filtering using Seerr and TMDB metadata.
 - Authenticate with your Jellyfin login, which saves a permanent local API key.
@@ -48,7 +56,10 @@ Requires the [Moonfin server plugin](https://github.com/Moonfin-Client/Plugin), 
 - Favorites, Collections, Genres, Playlists, and Audio rows.
 - Since You Watched rows, 1 to 5 of them, using a local recommender or online suggestions through Seerr or TMDB.
 - Rewatch and per-library Recently Released rows.
-- Every row is orderable in Home Sections, and the order syncs with the plugin.
+- Rows for one specific collection, genre, or playlist, rather than only a generic row covering all of them.
+- A home row picker for choosing which rows appear, with no cap on how many you can have.
+- Every row is orderable in Home Sections, and the whole layout syncs with the plugin rather than just a flat list of row names.
+- Cards fade their artwork in, show placeholder text while an image loads, and use the same progress bar as the other Moonfin clients.
 
 ## Customizable navigation bar
 
@@ -68,11 +79,15 @@ Requires the [Moonfin server plugin](https://github.com/Moonfin-Client/Plugin), 
 - Dynamic library buttons that populate automatically from your Jellyfin libraries.
 - One-click navigation to any library or collection directly from the sidebar.
 - Cleaner icon-based design for the actions you use most.
+- An account switcher on the navigation bar avatar.
+- A full in-app keyboard used for every text field, with the letter rows following your language and accented characters available on a held key.
 
 ## Featured media bar
 
 - A rotating showcase of featured movies and shows right on your home screen.
-- Five styles, Moonfin (the default), MakD, Banner, Gallery, and Bookshelf, plus Off, and switching between them applies instantly through the Media Bar Mode picker.
+- Six styles, Moonfin (the default), MakD, Banner, Gallery, Bookshelf, and Aya, plus Off, and switching between them applies instantly through the Media Bar Mode picker.
+- Aya is a rounded hero that floats in the page rather than filling it, with the title's logo in the corner.
+- Mixed libraries are offered as a source alongside the rest.
 - **Profile-aware refresh** that reloads content when you switch profiles, so nothing inappropriate lingers on a child profile.
 - Ratings, genres, runtime, and a quick overview without extra clicks.
 - Smooth crossfade transitions as items change, with matching backdrop images.
@@ -81,7 +96,9 @@ Requires the [Moonfin server plugin](https://github.com/Moonfin-Client/Plugin), 
 
 ## Playback and media control
 
+- **Trickplay previews while scrubbing**, so you can see where you are landing.
 - **Pre-playback track selection** so you can pick audio and subtitle tracks before playback starts.
+- Player OSD buttons are ordered like the other Moonfin clients and can be rearranged.
 - **Default audio and subtitle languages**, with about 188 languages to choose from, synced both ways with your Jellyfin server.
 - **Multi-speed scrubbing** where fast forward and rewind cycle through 3x, 15x, and 50x in both directions with a scrub overlay.
 - **HDR10+ support** for HEVC and VP9 video.
@@ -96,6 +113,9 @@ Requires the [Moonfin server plugin](https://github.com/Moonfin-Client/Plugin), 
 ## Library customization
 
 - Library image orientation, choosing between landscape, portrait, and square grid views.
+- In-library search for finding something inside a big library without leaving it.
+- A sort and filter dialog matching the one on the other Moonfin clients.
+- Posters carry the same caption and header the other clients use.
 
 ## Improved details screen
 
@@ -108,6 +128,10 @@ Requires the [Moonfin server plugin](https://github.com/Moonfin-Client/Plugin), 
 - **Redesigned TV season details** with expanded episode views, series name subtitles, and play, shuffle, and resume buttons.
 - **A refreshed TV series screen** with a grid-based season layout and dynamic resume buttons.
 - **Unified detail screens** so movies, series, seasons, and playlists share one architecture.
+- A read more toggle, so a long synopsis can be opened rather than being cut off.
+- The action row can be rearranged, so the buttons you use most sit where you want them.
+- Ratings are filtered and ordered by the sources you picked, with redesigned badges.
+- A reworked person screen matching the other clients.
 - A TV guide that shows channel logos alongside titles.
 
 ## UI polish
@@ -125,5 +149,6 @@ Requires the [Moonfin server plugin](https://github.com/Moonfin-Client/Plugin), 
 - A tabbed sign-in screen with inline Quick Connect, which is the default when the server supports it.
 - TMDB episode ratings, with rating icons that follow the sources chosen in the plugin.
 - Much faster search, since posters load after the results render.
-- A reorganized settings menu styled to match the core app, with icons, toggles, nested playback submenus, and a Details Screen section.
+- A settings tree matching Moonfin-Core, so a setting sits where you would look for it if you use another Moonfin client, with icons, toggles, and nested submenus.
+- In-app diagnostic logging with a log viewer, and an option to send crash reports to your own server.
 - Jellyfin 12 compatibility.

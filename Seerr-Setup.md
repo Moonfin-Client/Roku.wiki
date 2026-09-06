@@ -22,10 +22,11 @@ Once connected, Seerr shows up throughout the app:
 
 - Browse trending, popular, and recommended movies and shows, with filters for genre, studio, network, and keyword.
 - Request in HD or 4K, with smart season selection when requesting a show.
-- A view of all your pending, approved, and available requests.
+- A requests and issues screen showing everything pending, approved, and available, with a status chip on each.
 - Home screen rows for trending, popular, upcoming, and your recent requests.
 - Seerr results folded into global search.
 - Rich backdrop images across the discovery screens.
+- Seerr sits inside the normal detail screen, with its rows and tabs alongside everything else, so a title your server does not have opens the same screen as one it does.
 
 ## Optional NSFW filtering
 
