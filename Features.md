@@ -17,7 +17,7 @@ Moonfin for Roku builds on the foundation of the official Jellyfin Roku client w
 
 ## Seerr integration
 
-Moonfin is the first Roku client with native Seerr support, and it works with both Seerr and Jellyseerr servers. Setup goes through the [Moonfin server plugin](https://github.com/Moonfin-Client/Plugin), see [Seerr Setup](Seerr-Setup).
+Moonfin is the first Roku client with native Seerr support. Setup goes through the [Moonfin server plugin](https://github.com/Moonfin-Client/Plugin), see [Seerr Setup](Seerr-Setup).
 
 - Seerr lives inside the normal detail screen, with its rows and tabs alongside everything else, rather than in a separate screen of its own.
 - Browse trending, popular, and recommended movies and shows, filtered by genre, studio, network, or keyword.
@@ -51,7 +51,6 @@ Requires the [Moonfin server plugin](https://github.com/Moonfin-Client/Plugin), 
 - A modern rows style, now the default, where the focused item grows into a landscape card with the title, metadata, ratings, and overview. The classic style is still selectable.
 - Seerr rows for trending, popular, upcoming, and recent requests.
 - 6 IMDb chart rows and 13 TMDB chart rows.
-- Custom Letterboxd and MDBList list rows through the server plugin.
 - Radarr and Sonarr upcoming calendar rows.
 - Favorites, Collections, Genres, Playlists, and Audio rows.
 - Since You Watched rows, 1 to 5 of them, using a local recommender or online suggestions through Seerr or TMDB.
@@ -147,7 +146,7 @@ Requires the [Moonfin server plugin](https://github.com/Moonfin-Client/Plugin), 
 ## Other improvements
 
 - A tabbed sign-in screen with inline Quick Connect, which is the default when the server supports it.
-- TMDB episode ratings, with rating icons that follow the sources chosen in the plugin.
+- Ratings that follow the sources chosen in the plugin, including TMDB episode ratings and extra sources like Letterboxd and MDBList on detail screens.
 - Much faster search, since posters load after the results render.
 - A settings tree matching Moonfin-Core, so a setting sits where you would look for it if you use another Moonfin client, with icons, toggles, and nested submenus.
 - In-app diagnostic logging with a log viewer, and an option to send crash reports to your own server.
