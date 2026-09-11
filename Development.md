@@ -31,6 +31,15 @@ Notes for working on the Moonfin Roku codebase. For build commands, see [Buildin
 └── manifest          # Roku channel manifest
 ```
 
+## Things that bite
+
+Four BrighterScript and SceneGraph behaviours that have each cost real debugging time in this codebase. Read them before your first change.
+
+- **Namespace members shadow locals.** Inside `namespace foo`, a bare identifier resolves to a namespace member before a local variable or parameter, case-insensitively. A parameter called `name` in a namespace that also has `function Name()` transpiles to the function pointer, compiles clean, and fails on the device with "Type Mismatch ... can't be applied to Function and String". Don't reuse a namespace function's name for a local.
+- **Task threads don't see the main thread's globals.** `GetGlobalAA()` is per thread. A value set in `Main.bs` is empty inside a SceneGraph Task, so the auth header there falls back to a device id of `Roku`. From a Task, never look up your own session by device id. Match on the playing item and the client name instead.
+- **Where a shared mixin file can live.** A `.bs` under `source/` is validated in the `source` scope too, so it can't call component-only functions. A `.bs` under `components/` joins only the scopes of the components that import it, which is what a shared un-namespaced mixin needs. Handlers named in XML (`onChange=`, `observeField`) resolve unqualified, and `autoImportComponentScript` flattens the imports at transpile time.
+- **Verify what shipped, not what you saved.** Editors and sync tools have been seen reverting a save between edit and build here. After changing a file, grep for the new line in the source, in `build/staging/`, and inside the zip, in the same command as the build.
+
 ## Translations
 
 Translations are managed in Weblate at [translate.moonfin.io](https://translate.moonfin.io/engage/roku/), which owns the contents of `locale/`. Edit strings there rather than by hand so contributions aren't overwritten on the next sync.

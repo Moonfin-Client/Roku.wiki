@@ -1,20 +1,31 @@
 # Moonfin for Roku Wiki
 
-Moonfin for Roku is an enhanced fork of the official Jellyfin Roku client, optimized for the viewing experience on Roku TV, Roku Streaming Stick, Roku Ultra, and Roku Express devices.
+Moonfin for Roku is an enhanced fork of the official Jellyfin Roku client, optimized for the viewing experience on Roku TV, Roku Streaming Stick, Roku Ultra, and Roku Express devices. It connects to Jellyfin servers and shares its look, screens and settings with the other Moonfin clients.
 
-For downloads and a quick overview, start with the [README](https://github.com/Moonfin-Client/Roku#readme). This wiki holds the deeper reference material.
+New here? Add Moonfin from the Roku Channel Store, then start with **Getting Started**. The [README](https://github.com/Moonfin-Client/Roku#readme) has the quick overview.
 
-## Pages
+## Using Moonfin
+
+- **[Installation and Sideloading](Installation-and-Sideloading)** the Channel Store first, which devices work, and sideloading a build from GitHub step by step.
+- **[Getting Started](Getting-Started)** picking your server, signing in with Quick Connect, the setup wizard, and the settings worth a look on day one.
+- **[User Guide](User-Guide)** the remote inside the player, typing, finding things, Seerr requests, themes and home rows.
+- **[Common Problems](Common-Problems)** plain fixes for connection, sign-in, install, playback, sound, subtitle, sync and Seerr trouble.
+- **[Seerr Setup](Seerr-Setup)** connecting Seerr through the Moonbase server plugin.
+
+## Going deeper
 
 - **[Features](Features)** the full feature list, section by section.
-- **[Installation and Sideloading](Installation-and-Sideloading)** supported devices, and how to sideload through Developer Mode.
-- **[Seerr Setup](Seerr-Setup)** connecting Seerr or Jellyseerr through the Moonfin server plugin.
-- **[Building from Source](Building-from-Source)** prerequisites, the build command, and where the output lands.
-- **[Development](Development)** project structure, developer notes, translations, and contributing.
 - **[Screenshots](Screenshots)** the full gallery.
+
+## For developers
+
+- **[Building from Source](Building-from-Source)** from a clean computer to a zip on your Roku, checks before a pull request, and the store package.
+- **[Development](Development)** project structure, the BrighterScript behaviours that bite, translations, and contributing.
 
 ## Getting help
 
+- [Common Problems](Common-Problems) first, it covers most questions
 - [GitHub Issues](https://github.com/Moonfin-Client/Roku/issues) for bugs and feature requests
 - [GitHub Discussions](https://github.com/Moonfin-Client/Roku/discussions) for questions and ideas
+- [Discord](https://discord.gg/moonfin) for community chat
 - [jellyfin.org](https://jellyfin.org) for server-related questions

@@ -106,7 +106,7 @@ Requires the [Moonfin server plugin](https://github.com/Moonfin-Client/Plugin), 
 - **Automatic playback retry** on buffering or playback failure.
 - **Live TV retry with remux** when direct play fails.
 - **Theme music playback** in the background for shows and movies.
-- **OTA updates** that check for new Moonfin versions and notify you in the app.
+- **Updates through the Roku Channel Store**, so a store install stays current on its own.
 - An updated OSD and player styling: a modernized icon set, improved spacing and alignment, and clearer layering and opacity for readability.
 
 ## Library customization

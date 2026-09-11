@@ -10,7 +10,7 @@ Seerr integration is optional. It lets you discover and request media without le
 ## Setup
 
 1. Install the [Moonfin server plugin](https://github.com/Moonfin-Client/Plugin) on your Jellyfin server and configure your Seerr or Jellyseerr URL in the plugin settings. The URL lives on the server, so there's nothing to type on the Roku.
-2. On your Roku, open **Settings**, then **Moonfin Plugin**, then **Seerr**, and turn on **Enable Seerr**.
+2. On your Roku, open **Settings**, then **Moonfin Plugin**, and make sure **Enable Plugin** is on and reports the plugin as found. Then open **Seerr** and turn on **Enable Seerr**.
 3. Sign in under **Account & Sign In** with your Jellyfin credentials.
 4. Start browsing and requesting.
 
