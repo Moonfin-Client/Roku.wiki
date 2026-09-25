@@ -40,6 +40,10 @@ Four BrighterScript and SceneGraph behaviours that have each cost real debugging
 - **Where a shared mixin file can live.** A `.bs` under `source/` is validated in the `source` scope too, so it can't call component-only functions. A `.bs` under `components/` joins only the scopes of the components that import it, which is what a shared un-namespaced mixin needs. Handlers named in XML (`onChange=`, `observeField`) resolve unqualified, and `autoImportComponentScript` flattens the imports at transpile time.
 - **Verify what shipped, not what you saved.** Editors and sync tools have been seen reverting a save between edit and build here. After changing a file, grep for the new line in the source, in `build/staging/`, and inside the zip, in the same command as the build.
 
+## Quick playback checks
+
+You don't have to steer the remote to test playback. With the app running, `curl -d '' "http://<Roku IP>:8060/input?mediaType=movie&contentId=<item id>"` plays that item straight away through the app's deep link handler. `http://<Roku IP>:8060/query/media-player` then shows the player state, and the server's `/Sessions` for the client "Moonfin Roku" shows whether it direct played or transcoded, and why.
+
 ## Translations
 
 Translations are managed in Weblate at [translate.moonfin.io](https://translate.moonfin.io/engage/roku/), which owns the contents of `locale/`. Edit strings there rather than by hand so contributions aren't overwritten on the next sync.
