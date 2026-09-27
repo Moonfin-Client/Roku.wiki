@@ -11,9 +11,19 @@ Moonfin for Roku builds on the foundation of the official Jellyfin Roku client w
 
 ## Cross-server content playback
 
-- **Unified library support** so content from multiple Jellyfin servers plays seamlessly in one app.
+- **Unified library support** so content from multiple Jellyfin and Emby servers plays seamlessly in one app.
 - Switch between servers without losing your place.
 - Improved server selection logic when the same title exists on more than one server.
+
+## Emby servers
+
+- Sign in with **Emby Connect**, pick a server Moonfin found on your network, or enter its URL and use a local server account.
+- Emby Connect credentials are never saved, only the sign-in for the server you picked.
+- Reverse-proxy base paths like `/emby` work.
+- Browsing, artwork, favorites, search, details, and playback need no server plugin, including version selection, resume, and chapter starts.
+- The Emby edition of the [Moonfin server plugin](https://github.com/Moonfin-Client/Plugin) adds settings sync, ratings, themes, messages, diagnostic uploads, and Seerr.
+- Seek previews and intro and credits skipping use the thumbnails and chapter markers Emby provides. Lyrics are Jellyfin only, since Emby has no lyrics API.
+- [Emby compatibility and validation](https://github.com/Moonfin-Client/Roku/blob/main/docs/emby-validation.md) has the full technical detail.
 
 ## Seerr integration
 
@@ -25,7 +35,7 @@ Moonfin is the first Roku client with native Seerr support. Setup goes through t
 - A requests and issues screen with status chips, showing what you have asked for and where each request stands.
 - Seerr home rows for trending, popular, upcoming, and your recent requests.
 - Optional NSFW content filtering using Seerr and TMDB metadata.
-- Authenticate with your Jellyfin login, which saves a permanent local API key.
+- Authenticate with your Jellyfin or Emby login, which saves a permanent local API key.
 - Global search includes Seerr results, with rich backdrop images for a cinematic discovery experience.
 
 ## Server plugin sync

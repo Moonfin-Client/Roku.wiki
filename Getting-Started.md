@@ -4,23 +4,25 @@ Moonfin is on your Roku. This page gets you from the first screen to watching so
 
 ## Have these ready
 
-1. **A Jellyfin server** that is switched on. Moonfin for Roku connects to Jellyfin only, not Emby.
+1. **A Jellyfin or Emby server** that is switched on.
 2. **The server's address.** It's the same thing you type in a web browser to reach it, for example `192.168.1.100:8096` at home or `https://jellyfin.example.com` from anywhere.
-3. **A username and password** on that server. If someone else runs it, ask them.
+3. **A username and password** on that server. If someone else runs it, ask them. On Emby, an Emby Connect account linked to the server works too.
 
-Don't know the address? On the computer that runs Jellyfin, open its web page and copy what's in the browser's address bar, up to the first single slash. Or ask the person who runs it.
+Don't know the address? On the computer that runs the server, open its web page and copy what's in the browser's address bar, up to the first single slash. Or ask the person who runs it.
 
 ## Step 1: Pick your server
 
-1. Open Moonfin. Servers on the same network as the Roku appear under **Discovered**. Select yours and skip to Step 2.
-2. Otherwise choose **Enter the server name or IP address**. The on-screen keyboard opens. Type the address, `http://` is optional and so is the port when it's the standard 8096. The hint under the field shows the two usual shapes: `192.168.1.100:8096` or `https://example.com/jellyfin`.
-3. Choose **Connect to Server**.
+1. Open Moonfin. Servers on the same network as the Roku appear under **Discovered Servers**. Select yours and skip to Step 2.
+2. Otherwise choose **Enter Server URL** and type the address. `http://` is optional and so is the port when it's the standard 8096. Both shapes work: `192.168.1.100:8096` or `https://example.com/jellyfin`. A reverse-proxy path like `/emby` is kept.
+3. Choose **Connect**.
+
+**Using Emby Connect?** Choose **Emby Connect** instead, sign in with your Emby username or email and password, and pick one of the servers linked to that account. Moonfin signs you in to that server directly, so you can skip Step 2. Your Emby Connect password is not saved, only the sign-in for that one server.
 
 **Server not found, is it online?** means the Roku couldn't reach that address. Open the same address in a browser on your phone while on the same Wi-Fi. If the browser can't reach it either, the address or the network is the problem, not the Roku. See [Common Problems](Common-Problems#cant-reach-the-server).
 
 ## Step 2: Sign in
 
-The sign-in screen has tabs. **Quick Connect** is the default whenever the server supports it, because it saves typing a password with a remote.
+On a Jellyfin server the sign-in screen has tabs. **Quick Connect** is the default whenever the server supports it, because it saves typing a password with a remote.
 
 **With Quick Connect:**
 
@@ -31,6 +33,8 @@ The sign-in screen has tabs. **Quick Connect** is the default whenever the serve
 If the tab is missing, the server admin has to turn Quick Connect on under Dashboard > General in Jellyfin.
 
 **With a username and password:** switch to the password tab, pick your name from the list of users the server shows (or type it), type the password and choose **Sign In**.
+
+**On an Emby server:** type your username and password for that server and choose **Sign In**. Emby has no Quick Connect, but the **Emby Connect** button on the same screen signs in with your Emby account instead.
 
 Moonfin stays signed in afterwards. Settings > Account & Security has **Auto Sign In** and **Save Credentials** if you'd rather it asked every time.
 
@@ -76,7 +80,7 @@ You don't have to change any of these. They're the ones people most often want.
 
 Some features only appear once the server has the pieces they need. Ask whoever runs the server if you want them.
 
-- **The Moonbase server plugin** ([install guide](https://github.com/Moonfin-Client/Plugin/wiki/Installation)) adds settings and home layout sync between devices, Seerr, extra rating sources, IMDb and TMDB list rows, calendar rows, and on-screen messages from your admin.
+- **The Moonbase server plugin** ([install guide](https://github.com/Moonfin-Client/Plugin/wiki/Installation)) adds settings and home layout sync between devices, Seerr, extra rating sources, IMDb and TMDB list rows, calendar rows, and on-screen messages from your admin. It comes in a Jellyfin edition and an Emby edition. Browsing and playback work without it on both.
 - **Seerr** is connected inside the Moonbase plugin. On the Roku you only turn it on and sign in. See [Seerr Setup](Seerr-Setup).
 
 ## What next

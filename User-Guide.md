@@ -49,7 +49,7 @@ Under Settings > Playback > Video Playback Preferences:
 
 Every text field opens Moonfin's own keyboard rather than the Roku one. The letter rows follow your language, holding a key offers accented versions, and there are symbol and number pages. Server addresses and usernames you used before are suggested as you type. Passwords never are.
 
-Quick Connect avoids typing a password at all, see [Getting Started](Getting-Started#step-2-sign-in).
+On a Jellyfin server, Quick Connect avoids typing a password at all, see [Getting Started](Getting-Started#step-2-sign-in).
 
 ## Finding things
 

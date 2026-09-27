@@ -9,14 +9,15 @@ Plain fixes for the things people ask about most on Roku. Try the steps in order
 3. **Same network?** A Roku on a guest network can't see the rest of the house. Addresses like `192.168.x.x` only work at home. Away from home you need an address the server owner set up for outside access.
 4. **https with a home-made certificate** is refused by the Roku. Use the plain `http://` address at home, or ask the server owner for a proper certificate.
 5. **The Roku's DNS:** if the server has a name rather than an IP and the Roku can't resolve it, try the IP address instead.
-6. **Is Jellyfin actually running?** Restart it, and check its firewall allows the port.
+6. **Is the server actually running?** Restart it, and check its firewall allows the port.
 
 ## Sign-in trouble
 
 - Passwords are case sensitive, and the on-screen keyboard makes it easy to hit the wrong page of symbols. Use **Quick Connect** instead, it needs no typing.
-- The Quick Connect tab is missing: an admin has to turn it on under the Jellyfin Dashboard > General. Codes expire after a few minutes, back out and in for a new one.
-- After several wrong attempts Jellyfin locks the account for a while. An admin can unlock it.
-- Signed in but everything is empty: the account has no library access. That's set per user in the Jellyfin dashboard.
+- The Quick Connect tab is missing: an admin has to turn it on under the Jellyfin Dashboard > General. Codes expire after a few minutes, back out and in for a new one. Emby has no Quick Connect, so Emby servers show an **Emby Connect** button instead.
+- **Emby Connect doesn't list your server:** the server has to be linked to that Emby account in the Emby dashboard. Or skip Emby Connect, choose **Enter Server URL**, and sign in with a local account on the server.
+- After several wrong attempts the server locks the account for a while. An admin can unlock it.
+- Signed in but everything is empty: the account has no library access. That's set per user in the server dashboard.
 
 ## The channel won't install or won't open
 
@@ -66,7 +67,7 @@ Roku decides what audio formats leave the HDMI port, not Moonfin.
 
 ## Settings don't follow me to another device
 
-- Both devices need Settings > Moonfin Plugin > **Enable Plugin** on, the plugin installed on the server, and the same Jellyfin user signed in.
+- Both devices need Settings > Moonfin Plugin > **Enable Plugin** on, the plugin installed on the server, and the same Jellyfin or Emby user signed in.
 - Some settings are meant to differ per device type. The [Moonbase Settings Sync](https://github.com/Moonfin-Client/Plugin/wiki/Settings-Sync) page explains the layering.
 - **Settings Sync** under Moonfin Plugin can push this Roku's settings up or pull the server's down by hand.
 
@@ -74,7 +75,7 @@ Roku decides what audio formats leave the HDMI port, not Moonfin.
 
 - Settings > Moonfin Plugin > **Enable Plugin** must be on and the plugin must report as found.
 - Then Settings > Moonfin Plugin > Seerr > **Enable Seerr** and sign in under **Account & Sign In**.
-- Sign-in fails: the Seerr URL on the server is wrong, or your Jellyfin user hasn't been imported into Seerr yet. Both are fixed on the server side.
+- Sign-in fails: the Seerr URL on the server is wrong, or your Jellyfin or Emby user hasn't been imported into Seerr yet. Both are fixed on the server side.
 - Requests submit but never appear: your Seerr user lacks request permission. That's granted inside Seerr.
 
 ## The remote does something odd

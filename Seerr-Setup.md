@@ -4,14 +4,14 @@ Seerr integration is optional. It lets you discover and request media without le
 
 ## Requirements
 
-- The Moonfin server plugin installed on your Jellyfin server.
-- A Seerr or Jellyseerr instance on your network, see [seerr.dev](https://seerr.dev).
+- The Moonfin server plugin installed on your Jellyfin or Emby server.
+- A Seerr instance on your network, see [seerr.dev](https://seerr.dev).
 
 ## Setup
 
-1. Install the [Moonfin server plugin](https://github.com/Moonfin-Client/Plugin) on your Jellyfin server and configure your Seerr or Jellyseerr URL in the plugin settings. The URL lives on the server, so there's nothing to type on the Roku.
+1. Install the [Moonfin server plugin](https://github.com/Moonfin-Client/Plugin) on your Jellyfin or Emby server and configure your Seerr URL in the plugin settings. The URL lives on the server, so there's nothing to type on the Roku.
 2. On your Roku, open **Settings**, then **Moonfin Plugin**, and make sure **Enable Plugin** is on and reports the plugin as found. Then open **Seerr** and turn on **Enable Seerr**.
-3. Sign in under **Account & Sign In** with your Jellyfin credentials.
+3. Sign in under **Account & Sign In**. Choose **Jellyfin Account**, or **Emby Account** on an Emby server, and use the same username and password as your media server.
 4. Start browsing and requesting.
 
 Authentication saves a permanent local API key, so your session persists and reconnects automatically the next time you open the app.
@@ -34,6 +34,6 @@ Moonfin can filter adult content out of Seerr browse and search results using th
 
 ## Troubleshooting
 
-If authentication fails, confirm that the plugin is installed and that Seerr is configured in the plugin settings on the server. Everything goes through the plugin, so the Roku only needs to reach your Jellyfin server.
+If authentication fails, confirm that the plugin is installed and that Seerr is configured in the plugin settings on the server. Everything goes through the plugin, so the Roku only needs to reach your Jellyfin or Emby server.
 
-If requests submit but never appear, check that the Jellyfin user you signed in with is linked to a Seerr user with request permissions.
+If requests submit but never appear, check that the Jellyfin or Emby user you signed in with is linked to a Seerr user with request permissions.
