@@ -44,7 +44,7 @@ npm ci
 npm run build
 ```
 
-This clears `build/` and `out/`, compiles the BrighterScript sources and packages the channel according to `bsconfig.json`. The result is `out/moonfin-roku-v<version>.zip`, where the version comes from `package.json`. The transpiled BrightScript and the staged channel folder stay under `build/staging/` for inspection.
+This clears `build/` and `out/`, compiles the BrighterScript sources and packages the channel according to `bsconfig.json`. The result is `out/Moonfin_Roku_v<version>.zip`, where the version comes from `package.json`. The transpiled BrightScript and the staged channel folder stay under `build/staging/` for inspection.
 
 ## Step 4: Put it on your Roku
 

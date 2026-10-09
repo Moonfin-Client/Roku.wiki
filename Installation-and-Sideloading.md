@@ -46,7 +46,7 @@ On the Roku go to Settings > Network > **About**. Note the **IP address**, somet
 
 ### Step 3: Install the file
 
-1. Download the newest `moonfin-roku-v<version>.zip` from the [Releases page](https://github.com/Moonfin-Client/Roku/releases/latest). Don't unzip it.
+1. Download the newest `Moonfin_Roku_v<version>.zip` from the [Releases page](https://github.com/Moonfin-Client/Roku/releases/latest). Releases up to 2.1.0 call it `moonfin-roku-v<version>.zip`. Don't unzip it.
 2. On a computer or phone on the same Wi-Fi, open a browser and go to `http://<the Roku's IP address>`, for example `http://192.168.1.50`.
 3. Sign in. The username is `rokudev` and the password is the one you made in Step 1.
 4. On the **Installer** page, click **Upload**, choose the zip, then click **Install**.
