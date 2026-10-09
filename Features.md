@@ -23,7 +23,6 @@ Moonfin for Roku builds on the foundation of the official Jellyfin Roku client w
 - Browsing, artwork, favorites, search, details, and playback need no server plugin, including version selection, resume, and chapter starts.
 - The Emby edition of the [Moonfin server plugin](https://github.com/Moonfin-Client/Plugin) adds settings sync, ratings, themes, messages, diagnostic uploads, and Seerr.
 - Seek previews and intro and credits skipping use the thumbnails and chapter markers Emby provides. Lyrics are Jellyfin only, since Emby has no lyrics API.
-- [Emby compatibility and validation](https://github.com/Moonfin-Client/Roku/blob/main/docs/emby-validation.md) has the full technical detail.
 
 ## Seerr integration
 
