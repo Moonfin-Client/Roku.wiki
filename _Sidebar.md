@@ -11,7 +11,6 @@
 
 **Going deeper**
 - [Features](Features)
-- [Screenshots](Screenshots)
 
 **For developers**
 - [Building from Source](Building-from-Source)

@@ -15,7 +15,6 @@ New here? Add Moonfin from the Roku Channel Store, then start with **Getting Sta
 ## Going deeper
 
 - **[Features](Features)** the full feature list, section by section.
-- **[Screenshots](Screenshots)** the full gallery.
 
 ## For developers
 
