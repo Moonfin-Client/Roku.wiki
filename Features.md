@@ -120,7 +120,10 @@ Requires the [Moonfin server plugin](https://github.com/Moonfin-Client/Plugin), 
 
 ## Library customization
 
-- Library image orientation, choosing between landscape, portrait, and square grid views.
+- A Display dialog for vertical or horizontal scrolling, Poster, Thumbnail, or Banner cards, and a poster size that syncs through Moonbase. Settings > User Interface > Libraries > Library Image Orientation picks the shape a library starts with.
+- Group By for movie and TV libraries, by decade, genre, parental rating, or studio, with a chip for each category over the grid or a row for each when the library scrolls sideways.
+- Folder View per library, under the Alphabet bar row in Display. Home Videos and libraries with no type start in it.
+- Titles Under Posters, synced through Moonbase, to show or hide the names under library cards.
 - In-library search for finding something inside a big library without leaving it.
 - A sort and filter dialog matching the one on the other Moonfin clients.
 - Posters carry the same caption and header the other clients use.

@@ -56,7 +56,8 @@ On a Jellyfin server, Quick Connect avoids typing a password at all, see [Gettin
 - **Search** on the navigation bar searches every connected server, and Seerr when it's set up. Posters load after the results, so it's fast.
 - **In-library search** finds something inside one library without leaving it, and the **sort and filter** dialog there matches the other Moonfin apps.
 - **Shuffle** shows five random picks from a library, a genre, or everything. **Genres** browses by category. Both buttons can be shown or hidden under Settings > Moonfin Settings > Navigation.
-- **Libraries** can show as landscape, portrait or square grids with your own column counts, under Settings > User Interface > Libraries.
+- **Display**, in a library's header, picks vertical or horizontal scrolling, Poster, Thumbnail or Banner cards, and the poster size. **Folder View** sits under its Alphabet bar row and lists the library one folder at a time.
+- **Group By** splits a movie or TV library by decade, genre, parental rating or studio. **Titles Under Posters** is under Settings > User Interface > Libraries.
 - **Live TV** has a guide with channel logos, and recordings play with a single press.
 
 ## Requesting movies and shows you don't have (Seerr)
