@@ -14,8 +14,11 @@ Plain fixes for the things people ask about most on Roku. Try the steps in order
 ## Sign-in trouble
 
 - Passwords are case sensitive, and the on-screen keyboard makes it easy to hit the wrong page of symbols. Use **Quick Connect** instead, it needs no typing.
-- The Quick Connect tab is missing: an admin has to turn it on under the Jellyfin Dashboard > General. Codes expire after a few minutes, back out and in for a new one. Emby has no Quick Connect, so Emby servers show an **Emby Connect** button instead.
-- **Emby Connect doesn't list your server:** the server has to be linked to that Emby account in the Emby dashboard. Or skip Emby Connect, choose **Enter Server URL**, and sign in with a local account on the server.
+- **Quick Connect is disabled** on the sign-in screen: an admin has to turn it on under the Jellyfin Dashboard > General. Codes expire after a few minutes, back out and in for a new one. Emby and Plex have no Quick Connect.
+- **Emby Connect doesn't list your server:** the server has to be linked to that Emby account in the Emby dashboard. Or skip Emby Connect, choose **Add Server** > **Server Address**, and sign in with a local account on the server.
+- **This account can't sign in right now:** Jellyfin refused the account because it's outside its allowed hours, locked or disabled. The password was fine. Try again later or ask an administrator. A **Time's up** screen during use means the account's access schedule just ended, and it clears on its own when the hours open again.
+- **Plex code never goes through:** approve it at plex.tv/link while signed in to the Plex account that has the server. An expired code is replaced on its own. **Sign in with a password** works too.
+- **A Plex Home user isn't listed:** Home users only show once someone has signed in with Plex on this Roku.
 - After several wrong attempts the server locks the account for a while. An admin can unlock it.
 - Signed in but everything is empty: the account has no library access. That's set per user in the server dashboard.
 
@@ -33,48 +36,48 @@ When the Roku can't play a file as it is, the server converts it on the fly. Tha
 | Reason | Fix |
 |---|---|
 | Wi-Fi to the Roku is too slow | Use a network cable (Roku Ultra and Roku TVs have a port), or move the router. A 4K file needs a steady, fast connection |
-| A bitrate limit is set too low | Settings > Playback > Video Playback Preferences > **Bitrate Limit** |
-| The TV is 1080p but the file is 4K | Set **Maximum Resolution** to match the TV so the server sends a smaller stream |
+| A bitrate limit is set too low | Settings > Playback > Quality & Decoding > **Bitrate Limit** |
+| The TV is 1080p but the file is 4K | Set **Max Resolution** to match the TV so the server sends a smaller stream |
 | **Force Transcoding** or a **Compatibility** mode is on | Turn them off in the same screen unless you set them on purpose |
 | The audio track is one the Roku can't decode | Pick another audio track before playing, or check the Roku's own Settings > Audio (next section) |
-| Picture subtitles (PGS) | Try **Burn in subtitle when transcoding** or **Text Subtitles Only** under Subtitle Preferences, or pick a text subtitle track |
-| Dolby Vision profile the Roku doesn't support | Moonfin falls back to HDR or SDR on its own. If colours look wrong, that's the fallback and the file needs a transcode |
+| Picture subtitles (PGS) | Try **Burn in subtitle when transcoding** or **Text Subtitles Only** under Settings > Playback > Subtitles, or pick a text subtitle track |
+| Dolby Vision profile the Roku doesn't support | Moonfin falls back to HDR or SDR on its own. If colors look wrong, that's the fallback and the file needs a transcode |
 
-To see what happened: turn on Settings > Moonfin Settings > Diagnostics > **Diagnostic Logging**, play the item again, then read **View Logs**.
+To see what happened: open **Playback Information** from the player controls, which says in plain words why a file is transcoding. For more, turn on Settings > About > Diagnostics & Logging > **Diagnostic Logging**, play the item again, then read **View Logs**.
 
 ## No sound, or no surround sound
 
 Roku decides what audio formats leave the HDMI port, not Moonfin.
 
 - On the Roku go to Settings > **Audio** and set the HDMI (or S/PDIF) mode. **Auto detect** is right for most setups. Pick **Dolby D** or **DTS** by hand only when a receiver isn't detected properly.
-- Playing through the TV's own speakers: the Roku converts surround tracks to stereo. If a film is silent, try Settings > Playback > Audio Preferences > **Maximum Audio Channels** set to 2.
-- A receiver that supports more than Auto detect finds: set the Roku's audio mode by hand, then in Moonfin check **Preferred Audio Codec** under Audio Preferences.
+- Playing through the TV's own speakers: the Roku converts surround tracks to stereo. If a film is silent, try Settings > Playback > Audio > **Max Audio Channels** set to 2.
+- A receiver that supports more than Auto detect finds: set the Roku's audio mode by hand, then in Moonfin check **Preferred Audio Codec** under Settings > Playback > Audio.
 - Sound out of sync: usually the TV's picture processing. Try the TV's game or PC picture mode.
 
 ## Subtitles missing, wrong, or out of step
 
 - Pick the track on the movie page before playing, or from the player controls. Off means none is selected.
-- When subtitles load on their own: Settings > Playback > Subtitle Preferences > **Subtitle Mode**, together with **Default Subtitle Language**.
-- Out of step: open **Adjust Subtitle Timing** from the player controls and nudge the offset.
-- Styled subtitles (ASS) and picture subtitles (PGS) play directly when their **Direct Play** toggles are on under Subtitle Preferences. If one type looks wrong, turn its toggle off and the server takes over.
+- When subtitles load on their own: Settings > Playback > Subtitles > **Subtitle Mode**, together with **Default Subtitle Language**. A track you pick on a title is remembered for that title, and for the whole series on an episode, ahead of these settings.
+- Out of step: open the subtitle menu in the player controls, choose **Offset** and nudge it.
+- Styled subtitles (ASS) play directly when **ASS/SSA Direct Play** is on under Settings > Playback > Subtitles. If they look wrong, turn it off and the server takes over. Picture subtitles (PGS) are always burned in by the server, since the Roku can't draw them.
 
 ## The home screen is empty or rows are missing
 
-- Rows can be switched off. Settings > Moonfin Settings > Home Screen > **Home Row Toggles** and **Home Row Sections**.
-- Rows from Seerr, IMDb, TMDB and calendars need the Moonbase plugin, enabled under Settings > Moonfin Plugin.
+- Rows can be switched off. Settings > Appearance > Home Screen > **Rows** and **Row Options**.
+- Rows from Seerr, IMDb, TMDB and calendars need the Moonbase plugin, enabled under Settings > Account > Settings Sync.
 - A library hidden on the server for your user won't show anywhere.
 - If a whole server's rows are gone, check it's still reachable from the server screen.
 
 ## Settings don't follow me to another device
 
-- Both devices need Settings > Moonfin Plugin > **Enable Plugin** on, the plugin installed on the server, and the same Jellyfin or Emby user signed in.
+- Both devices need Settings > Account > Settings Sync > **Enable Plugin** on, the plugin installed on the server, and the same Jellyfin or Emby user signed in. Plex servers can't run the plugin, so settings don't sync there.
 - Some settings are meant to differ per device type. The [Moonbase Settings Sync](https://github.com/Moonfin-Client/Plugin/wiki/Settings-Sync) page explains the layering.
-- **Settings Sync** under Moonfin Plugin can push this Roku's settings up or pull the server's down by hand.
+- **Server Plugin Sync** under Settings > Account > Settings Sync picks which profile this Roku syncs with, and its **Load** and **Save** pull the server's settings down or push this Roku's up by hand.
 
 ## Seerr doesn't show up, or requests fail
 
-- Settings > Moonfin Plugin > **Enable Plugin** must be on and the plugin must report as found.
-- Then Settings > Moonfin Plugin > Seerr > **Enable Seerr** and sign in under **Account & Sign In**.
+- Settings > Account > Settings Sync > **Enable Plugin** must be on and the plugin must report as found.
+- Then Settings > Integrations > Seerr > **Enable Seerr** and sign in under **Account & Sign In**. Seerr isn't available on Plex servers.
 - Sign-in fails: the Seerr URL on the server is wrong, or your Jellyfin or Emby user hasn't been imported into Seerr yet. Both are fixed on the server side.
 - Requests submit but never appear: your Seerr user lacks request permission. That's granted inside Seerr.
 
@@ -86,6 +89,6 @@ Roku decides what audio formats leave the HDMI port, not Moonfin.
 
 ## Still stuck
 
-1. Turn on Settings > Moonfin Settings > Diagnostics > **Diagnostic Logging**, make the problem happen again, and open **View Logs**. Take a photo of the screen or note the lines around the failure.
-2. Open a [GitHub issue](https://github.com/Moonfin-Client/Roku/issues/new/choose) with your Roku model and OS version (Settings > System > About), the Moonfin version (Settings > Moonfin Settings), your Jellyfin version, and what you expected to happen.
+1. Turn on Settings > About > Diagnostics & Logging > **Diagnostic Logging**, make the problem happen again, and open **View Logs**. Take a photo of the screen or note the lines around the failure.
+2. Open a [GitHub issue](https://github.com/Moonfin-Client/Roku/issues/new/choose) with your Roku model and OS version (Settings > System > About), the Moonfin version (Settings > About), your server and its version, and what you expected to happen.
 3. For quick questions, the [Discord](https://discord.gg/moonfin) is friendly.

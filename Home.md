@@ -1,13 +1,13 @@
 # Moonfin for Roku Wiki
 
-Moonfin for Roku is an enhanced fork of the official Jellyfin Roku client, optimized for the viewing experience on Roku TV, Roku Streaming Stick, Roku Ultra, and Roku Express devices. It connects to Jellyfin and Emby servers and shares its look, screens and settings with the other Moonfin clients.
+Moonfin for Roku is an enhanced fork of the official Jellyfin Roku client, optimized for the viewing experience on Roku TV, Roku Streaming Stick, Roku Ultra, and Roku Express devices. It connects to Jellyfin, Emby and Plex servers and shares its look, screens and settings with the other Moonfin clients.
 
 New here? Add Moonfin from the Roku Channel Store, then start with **Getting Started**. The [README](https://github.com/Moonfin-Client/Roku#readme) has the quick overview.
 
 ## Using Moonfin
 
 - **[Installation and Sideloading](Installation-and-Sideloading)** the Channel Store first, which devices work, and sideloading a build from GitHub step by step.
-- **[Getting Started](Getting-Started)** picking your server, signing in with Quick Connect or Emby Connect, the setup wizard, and the settings worth a look on day one.
+- **[Getting Started](Getting-Started)** picking your server, signing in with Quick Connect, Plex or Emby Connect, the setup wizard, and the settings worth a look on day one.
 - **[User Guide](User-Guide)** the remote inside the player, typing, finding things, Seerr requests, themes and home rows.
 - **[Common Problems](Common-Problems)** plain fixes for connection, sign-in, install, playback, sound, subtitle, sync and Seerr trouble.
 - **[Seerr Setup](Seerr-Setup)** connecting Seerr through the Moonbase server plugin.
@@ -19,7 +19,7 @@ New here? Add Moonfin from the Roku Channel Store, then start with **Getting Sta
 ## For developers
 
 - **[Building from Source](Building-from-Source)** from a clean computer to a zip on your Roku, checks before a pull request, and the store package.
-- **[Development](Development)** project structure, the BrighterScript behaviours that bite, translations, and contributing.
+- **[Development](Development)** project structure, the BrighterScript behaviors that bite, translations, and contributing.
 
 ## Getting help
 

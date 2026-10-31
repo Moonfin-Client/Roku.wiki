@@ -24,7 +24,7 @@ Moonfin needs **Roku OS 9.1 or newer**, which covers most devices sold from 2018
 | Roku Express and Express 4K | 2019 and newer |
 | Roku Streambar and Streambar Pro | All models |
 
-Moonfin for Roku connects to **Jellyfin** servers (10.9 or newer, and it is ready for Jellyfin 12) and to **Emby** servers.
+Moonfin for Roku connects to **Jellyfin** servers (10.9 or newer, and it is ready for Jellyfin 12), to **Emby** servers and to **Plex** servers.
 
 ## Sideloading a build from GitHub
 

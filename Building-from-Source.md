@@ -65,7 +65,7 @@ npm run lint      # compiles with bslint, without packaging
 npm run format    # rewrites files to the bsfmt.json style
 ```
 
-Then test on a real Roku. The desktop tools don't reproduce focus, animation and playback behaviour.
+Then test on a real Roku. The desktop tools don't reproduce focus, animation and playback behavior.
 
 Automated device tests live under `tests/`, with `roku-webdriver` and a Roku Automated Script Platform script for the sign-out flow. They need a Roku in Developer Mode on the network.
 

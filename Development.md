@@ -33,7 +33,7 @@ Notes for working on the Moonfin Roku codebase. For build commands, see [Buildin
 
 ## Things that bite
 
-Four BrighterScript and SceneGraph behaviours that have each cost real debugging time in this codebase. Read them before your first change.
+Four BrighterScript and SceneGraph behaviors that have each cost real debugging time in this codebase. Read them before your first change.
 
 - **Namespace members shadow locals.** Inside `namespace foo`, a bare identifier resolves to a namespace member before a local variable or parameter, case-insensitively. A parameter called `name` in a namespace that also has `function Name()` transpiles to the function pointer, compiles clean, and fails on the device with "Type Mismatch ... can't be applied to Function and String". Don't reuse a namespace function's name for a local.
 - **Task threads don't see the main thread's globals.** `GetGlobalAA()` is per thread. A value set in `Main.bs` is empty inside a SceneGraph Task, so the auth header there falls back to a device id of `Roku`. From a Task, never look up your own session by device id. Match on the playing item and the client name instead.
