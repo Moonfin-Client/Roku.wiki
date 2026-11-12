@@ -64,28 +64,36 @@ Roku decides what audio formats leave the HDMI port, not Moonfin.
 ## The home screen is empty or rows are missing
 
 - Rows can be switched off. Settings > Appearance > Home Screen > **Rows** and **Row Options**.
-- Rows from Seerr, IMDb, TMDB and calendars need the Moonbase plugin, enabled under Settings > Account > Settings Sync.
+- Rows from Seerr, IMDb, TMDB and calendars need the Moonbase plugin, enabled under Settings > Account > Settings Sync. IMDb, TMDB, Watching on MDBList, seasonal and Upcoming rows have no switches of their own anymore. They're listed under **Rows** whenever the server can fill them.
+- **Upcoming rows or the Calendar are gone:** both need Moonbase 3.1.0. On Jellyfin and Emby that means Seerr linked to Sonarr or Radarr and one Seerr admin signed in through a Moonfin app. On Plex, Sonarr and Radarr are set on Moonbase for Plex's admin page. The Calendar screen says which part is missing. See [Calendar](https://github.com/Moonfin-Client/Plugin/wiki/Calendar) on the plugin wiki.
 - A library hidden on the server for your user won't show anywhere.
 - If a whole server's rows are gone, check it's still reachable from the server screen.
 
 ## Settings don't follow me to another device
 
-- Both devices need Settings > Account > Settings Sync > **Enable Plugin** on, the plugin installed on the server, and the same Jellyfin or Emby user signed in. Plex servers can't run the plugin, so settings don't sync there.
+- Both devices need Settings > Account > Settings Sync > **Enable Plugin** on, the plugin installed on the server, and the same Jellyfin or Emby user signed in. Plex servers can't run the plugin, so settings sync there through Moonbase for Plex, and on Silo through Moonbase for Silo.
 - Some settings are meant to differ per device type. The [Moonbase Settings Sync](https://github.com/Moonfin-Client/Plugin/wiki/Settings-Sync) page explains the layering.
 - **Server Plugin Sync** under Settings > Account > Settings Sync picks which profile this Roku syncs with, and its **Load** and **Save** pull the server's settings down or push this Roku's up by hand.
 
 ## Seerr doesn't show up, or requests fail
 
 - Settings > Account > Settings Sync > **Enable Plugin** must be on and the plugin must report as found.
-- Then Settings > Integrations > Seerr > **Enable Seerr** and sign in under **Account & Sign In**. Seerr isn't available on Plex servers.
+- Then Settings > Integrations > Seerr > **Enable Seerr** and sign in under **Account & Sign In**. Seerr isn't available on Plex servers in the Roku app yet. On Silo the requests are Silo's own and need Moonbase for Silo.
 - Sign-in fails: the Seerr URL on the server is wrong, or your Jellyfin or Emby user hasn't been imported into Seerr yet. Both are fixed on the server side.
 - Requests submit but never appear: your Seerr user lacks request permission. That's granted inside Seerr.
+
+## Watch Parties or SyncPlay don't work
+
+- **No Watch Parties under Settings > Playback:** the page only shows when the server has parties turned on. **Watch Parties need Moonbase on this server** means the server's Moonbase is missing or older than 3.1.0, or on Plex the Roku can't reach Moonbase for Plex on port 32500.
+- **No SyncPlay button:** SyncPlay is Jellyfin only, and turning off the **Watch Parties** switch turns it off too. Emby and Plex use Watch Parties instead.
+- **SyncPlay needs an http server address, or the Moonfin server plugin on an https server:** on an https address SyncPlay goes through Moonbase's relay, which needs Moonbase 3.1.0 on the Jellyfin server.
+- **Watch Parties need Roku OS 16 or later** on a Silo server: Silo's rooms only work on Roku OS 16. Update the Roku under its own Settings > System > System update.
 
 ## The remote does something odd
 
 - The app closes when you press Back on the home screen: that's how Back works at the top level. Use the navigation bar to move around instead.
-- Rewind or Fast Forward seem stuck at high speed: press the opposite direction to slow down, or OK to land.
-- Nothing happens on Left or Right in the player: the controls are up. Press Back to hide them, then Left and Right skip again.
+- Left and Right move between the buttons in the player instead of skipping: the controls are up with a button focused. Press Up to reach the progress bar, or Back to hide the controls, then Left and Right skip again.
+- The picture pauses while you press Left or Right on the progress bar: that's **Pause While Scrubbing** under Settings > Playback > Player. Press OK to play from where you landed.
 
 ## Still stuck
 

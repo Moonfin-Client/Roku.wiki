@@ -4,9 +4,9 @@ Moonfin is on your Roku. This page gets you from the first screen to watching so
 
 ## Have these ready
 
-1. **A Jellyfin, Emby or Plex server** that is switched on.
-2. **The server's address**, for Jellyfin and Emby. It's the same thing you type in a web browser to reach it, for example `192.168.1.100:8096` at home or `https://jellyfin.example.com` from anywhere. Plex finds your servers from your Plex account, so you don't need one there.
-3. **A username and password** on that server. If someone else runs it, ask them. On Emby, an Emby Connect account linked to the server works too. On Plex, you sign in with your Plex account.
+1. **A Jellyfin, Emby, Plex or Silo server** that is switched on.
+2. **The server's address**, for Jellyfin, Emby and Silo. It's the same thing you type in a web browser to reach it, for example `192.168.1.100:8096` at home or `https://jellyfin.example.com` from anywhere. Plex finds your servers from your Plex account, so you don't need one there.
+3. **A username and password** on that server. If someone else runs it, ask them. On Emby, an Emby Connect account linked to the server works too. On Plex, you sign in with your Plex account. On Silo, a code you approve on another device signed in to Silo works too.
 
 Don't know the address? On the computer that runs the server, open its web page and copy what's in the browser's address bar, up to the first single slash. Or ask the person who runs it.
 
@@ -14,7 +14,7 @@ Don't know the address? On the computer that runs the server, open its web page 
 
 1. Open Moonfin. Servers you've used before are under **Saved Servers**, and servers on the same network as the Roku appear under **Discovered Servers**, Plex ones included. Select yours and skip to Step 2.
 2. Otherwise choose **Add Server**. It asks how you want to connect:
-   - **Server Address** for Jellyfin or Emby. Type the address. `http://` is optional and so is the port when it's the standard 8096. Both shapes work: `192.168.1.100:8096` or `https://example.com/jellyfin`. A reverse-proxy path like `/emby` is kept. Moonfin checks the address and shows the server's name, type and version before you continue.
+   - **Server Address** for Jellyfin, Emby or Silo. Type the address. `http://` is optional and so is the port when it's the standard 8096. Both shapes work: `192.168.1.100:8096` or `https://example.com/jellyfin`. A reverse-proxy path like `/emby` is kept. Moonfin checks the address and shows the server's name, type and version before you continue.
    - **Sign in with Plex** to use your Plex account. See below.
    - **Emby Connect** to sign in with your Emby account. See below.
 
@@ -28,7 +28,7 @@ To remove a saved server, hold OK on it, then confirm.
 
 ## Step 2: Sign in
 
-**Who's watching?** lists the users on the server. Pick yours, or choose **Add User** to type a name. On a Jellyfin server the sign-in screen then has **Quick Connect** and **Password**. Quick Connect is the default whenever the server supports it, because it saves typing a password with a remote.
+**Who's watching?** shows the users on the server as a carousel. Press Left and Right to move through them and OK on yours, or choose **Add User** to type a name. Under each face it says **Signed in on this device**, **Password required** or **PIN required**. On a Jellyfin or Silo server the sign-in screen then has **Quick Connect** and **Password**. Quick Connect is the default whenever the server supports it, because it saves typing a password with a remote.
 
 **With Quick Connect:**
 
@@ -41,6 +41,8 @@ If the server has Quick Connect turned off, the screen says **Quick Connect is d
 **With a password:** choose **Password**, type it and choose **Sign In**. If you picked your name on Who's watching?, Moonfin only asks for the password.
 
 **On an Emby server:** type your username and password for that server and choose **Sign In**. Emby has no Quick Connect.
+
+**On a Silo server:** Quick Connect shows Silo's 8-digit code and a QR code for Silo's approval page. Scan it with a phone signed in to Silo, or open that page on another device, and approve. Or choose **Password** and sign in with your Silo password. A temporary password asks you to choose a new one. A household with more than one profile then opens on Who's watching, and a locked profile asks for its PIN. Leave **Remember PIN on this device** on if you don't want to type it every time.
 
 **On a Plex server:** Plex Home members show up on Who's watching? with their Plex avatars once someone has signed in with Plex on this Roku. Members with a PIN enter it to sign in.
 
@@ -57,8 +59,8 @@ Right after the first sign-in Moonfin asks how you want it to look. Each step li
 | Where should navigation go? | Top Bar or Left Sidebar |
 | How should the top of your Home screen look? | The media bar style: Moonfin, MakD, Bookshelf, Gallery, Banner, Aya, or Off |
 | How should your rows look? | Classic (compact) or Modern (larger cards with titles underneath) |
-| How should a movie or show look when you open it? | The details screen style: Classic, Modern, Spotlight, Nouveau, or Minimalist |
-| You're set | A color theme, plus optional playback languages: your audio language, subtitle mode and subtitle language |
+| How should a movie or show look when you open it? | The details screen style: Classic, Modern, Spotlight, Nouveau, Minimalist, Stage, Premiere, Quick Look, or Frost |
+| You're set | A color theme, plus optional playback languages: your audio language, subtitle mode and subtitle language. When the server has no Moonbase, **Add Moonbase to your server** explains what it adds. A Jellyfin admin can install it and restart the server from there, and anyone else gets a QR code for the install guide |
 
 The wizard skips anything you already answered on another device with the Moonbase plugin, so a second Roku on the same account often sees nothing at all.
 
@@ -68,7 +70,7 @@ The wizard skips anything you already answered on another device with the Moonba
 - **The navigation bar** holds Home, Search, your libraries, and optional Shuffle, Genres and Favorites buttons. Your avatar on the bar switches users.
 - **Select a poster** to open its page. From there you can Play, Resume, pick audio and subtitle tracks before playing, mark a Favorite, and see the cast, chapters and similar titles.
 - **Settings** is in the navigation bar. It's organized like the other Moonfin apps: Account, General, Appearance, Playback, Integrations and About.
-- On the remote, **Back** goes back one screen and **Home** leaves the app. Inside the player, Left and Right skip, holding them seeks faster, Up and Down bring up the controls, and Rewind and Fast Forward scrub. The [User Guide](User-Guide#the-player-with-the-remote) has the full list.
+- On the remote, **Back** goes back one screen and **Home** leaves the app. Inside the player, Left and Right skip, holding them seeks faster, Up and Down bring up the controls, and Rewind and Fast Forward skip too. The [User Guide](User-Guide#the-player-with-the-remote) has the full list.
 
 ## Step 5: Settings worth a look on day one
 
@@ -91,7 +93,7 @@ You don't have to change any of these. They're the ones people most often want.
 
 Some features only appear once the server has the pieces they need. Ask whoever runs the server if you want them.
 
-- **The Moonbase server plugin** ([install guide](https://github.com/Moonfin-Client/Plugin/wiki/Installation)) adds settings and home layout sync between devices, Seerr, extra rating sources, Reviews, IMDb and TMDB list rows, calendar rows, sign in PINs that work on every device, and on-screen messages from your admin. It comes in a Jellyfin edition and an Emby edition. Browsing and playback work without it on both. Plex servers can't run it, so those features aren't available on Plex.
+- **The Moonbase server plugin** ([install guide](https://github.com/Moonfin-Client/Plugin/wiki/Installation)) adds settings and home layout sync between devices, Seerr, extra rating sources, Reviews, IMDb and TMDB list rows, Upcoming calendar rows, sign in PINs that work on every device, on-screen messages from your admin, Watch Parties, Smart Search, poster labels and the Calendar. Watch Parties, the Calendar and the Upcoming rows need version 3.1.0. It comes in a Jellyfin edition and an Emby edition. Browsing and playback work without it on both. Plex servers can't run it, but Moonbase for Plex, a companion service that runs next to Plex Media Server, brings settings sync, extra rating sources, Reviews, messages from your admin, Smart Search, the Calendar and Watch Parties. Seerr isn't available on Plex in the Roku app yet. Silo has Moonbase for Silo, which adds settings sync, messages, themes and extra ratings, and the Roku needs it for Silo's requests too. Silo's own Watch Party works without it.
 - **Seerr** is connected inside the Moonbase plugin. On the Roku you only turn it on and sign in. See [Seerr Setup](Seerr-Setup).
 
 ## What next
