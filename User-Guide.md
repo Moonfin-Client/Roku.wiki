@@ -171,4 +171,4 @@ Sign in to each server from the server screen. With Settings > Appearance > Libr
 
 ## When something goes wrong
 
-Settings > About > **Diagnostics & Logging** has **Diagnostic Logging**, a **View Logs** screen, and **Send Crash Reports to Server**, which uploads crash reports to your own server and nowhere else. [Common Problems](Common-Problems) lists the usual fixes.
+Settings > About > **Diagnostics & Logging** has **Diagnostic Logging**, a **View Logs** screen, and **Send Crash Reports to Server**, which uploads crash reports to Moonbase on your own server, whatever the server type, and nowhere else. [Common Problems](Common-Problems) lists the usual fixes.

@@ -34,7 +34,7 @@ Moonfin for Roku builds on the foundation of the official Jellyfin Roku client w
 - Home rows, libraries with filters and sorting, search, people, genres, studios, details with HDR and Dolby Vision badges, versions, extras and theme songs all work. Favorites are saved as a 5 star rating in Plex.
 - Files the Roku can play direct play, and the rest go through Plex's transcoder. Resume points and watched state sync, skip intro and credits use Plex's markers, seek previews show when Plex has built them, and multi-part movies play their parts in order.
 - Trailers come from Plex's trailer extras or a YouTube search.
-- With Moonbase for Plex, the companion service that runs next to Plex Media Server, Settings Sync, extra ratings and Reviews, themes, server messages, Smart Search, poster labels, the seasonal row, the Calendar and Watch Parties work too. Moonfin looks for it on port 32500 at the Plex server's address. Seerr isn't available on Plex in the Roku app yet. Live TV, Quick Connect, subtitle search, personal ratings and log uploads aren't available on Plex.
+- With Moonbase for Plex, the companion service that runs next to Plex Media Server, Settings Sync, extra ratings and Reviews, themes, server messages, Smart Search, poster labels, the seasonal row, the Calendar and Watch Parties work too. Moonfin looks for it on port 32500 at the Plex server's address. Seerr isn't available on Plex in the Roku app yet. Live TV, Quick Connect, subtitle search and personal ratings aren't available on Plex.
 
 ## Silo servers
 
@@ -269,5 +269,5 @@ Requires the [Moonfin server plugin](https://github.com/Moonfin-Client/Plugin), 
 - A settings tree matching Moonfin-Core, with Account, General, Appearance, Playback, Integrations and About, so a setting sits where you would look for it if you use another Moonfin client, with icons, toggles, sliders and nested submenus.
 - **A live preview beside Settings** redraws the screen a setting changes as you change it. Right from the list reaches the Home, Details Page, Player, Search, Calendar and Library scenes.
 - **After Hours**, a hidden arcade of five small games. Press Version under Settings > About seven times to unlock it.
-- In-app diagnostic logging with a log viewer, and an option to send crash reports to your own server.
+- In-app diagnostic logging with a log viewer, and an option to send crash reports to Moonbase on your own server, on every server type.
 - Jellyfin 12 compatibility.
