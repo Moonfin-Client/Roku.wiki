@@ -11,6 +11,7 @@
 
 **Going deeper**
 - [Features](Features)
+- [Themes](https://github.com/Moonfin-Client/Plugin/wiki/Themes)
 
 **For developers**
 - [Building from Source](Building-from-Source)

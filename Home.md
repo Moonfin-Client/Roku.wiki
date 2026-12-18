@@ -15,6 +15,7 @@ New here? Add Moonfin from the Roku Channel Store, then start with **Getting Sta
 ## Going deeper
 
 - **[Features](Features)** the full feature list, section by section.
+- **[Themes](https://github.com/Moonfin-Client/Plugin/wiki/Themes)** in the Plugin wiki: picking and previewing themes, the theme editor, what each app draws, and [writing a theme by hand](https://github.com/Moonfin-Client/Plugin/wiki/Theme-Authoring).
 
 ## For developers
 

@@ -4,7 +4,7 @@ Moonfin for Roku builds on the foundation of the official Jellyfin Roku client w
 
 ## Setup wizard
 
-- New installs start with a setup wizard, asking where you want the navigation bar, which media bar style you like, whether you prefer classic or modern home rows, and which of the nine detail screen styles suits you, in that order. A last step picks a theme and, if you like, your audio language, subtitle mode and subtitle language. When the server has no Moonbase, that step also explains what it adds. A Jellyfin admin can install it and restart the server right there, and everyone else gets a QR code for the install guide.
+- New installs start with a setup wizard, asking where you want the navigation bar, how that bar should look, which media bar style you like, whether you prefer Classic, Modern or Carousel home rows, and which of the ten detail screen styles suits you, in that order. A last step picks a theme and, if you like, your audio language, subtitle mode and subtitle language. When the server has no Moonbase, that step also explains what it adds. A Jellyfin admin can install it and restart the server right there, and everyone else gets a QR code for the install guide.
 - Each question lists its options next to a large live preview drawn from your own library artwork, with a short hint for each option and where to find the setting later.
 - It only asks what you have not already answered, so an answer that came down from your server profile or that you chose on this device is skipped, and a second Roku on the same account usually sees nothing.
 - A short tour follows the questions, and only appears alongside a real question rather than standing between you and the app.
@@ -44,6 +44,8 @@ Moonfin for Roku builds on the foundation of the official Jellyfin Roku client w
 - Libraries come in the profile's own order with Silo's sorts and filters, along with details, seasons, people, search, similar titles, trailers and extras. Continue Watching, Next Up and Latest come from Silo, and Silo's own Home sections can be added in the Rows editor.
 - Silo plans each stream. Skip markers, seek previews, theme music, subtitle search and series shuffle work, and favorites, watched state, ratings and personal collections save to Silo.
 - The request screens use Silo's own requests rather than Seerr, and the navigation bar button reads Requests. Silo has no 4K requests.
+- **Report Issue** on a title's page reports a problem to Silo, and the **Issues** tab on the Requests page lists your reports and their replies. Both show when the server has issues turned on.
+- **Sync to audio**, in the subtitle menu, has the server listen to the audio and move the subtitles to match. On a long video it can take a few minutes.
 - Moonbase for Silo adds settings sync, server messages, themes, and MDBList and TMDB ratings. The Roku also needs it to offer Silo's requests.
 - Sign Out on any Silo profile signs the whole Silo account out.
 - Live TV, music, playlists and SyncPlay aren't available on Silo. Silo's own Watch Party is covered under [Watch Parties](#watch-parties).
@@ -110,19 +112,24 @@ Requires the [Moonfin server plugin](https://github.com/Moonfin-Client/Plugin), 
 - Sync covers the detail and home rows styles, Since You Watched and Rewatch settings, cinema mode, autoplay, the Seerr NSFW block, the next up timeout, and colors.
 - Hidden Continue Watching and Next Up items sync from the server and stay hidden on Roku.
 - A server-pushed home row order from the plugin is respected on the home screen.
+- **Notifications**, under Settings > Integrations, picks what the server tells you about: new media, with options for only the shows you watch and for which libraries count, recordings on Jellyfin and Emby, and your Seerr requests and issues. Each change saves just that choice on the server, so the others keep following your admin's defaults. **Notification History** lists what the server sent, newest first, and opens what each one is about. New ones show in a banner while the app is open, but not during a video or in Kids Mode. **Send Test Notification** checks that your phones get them.
 
 ## Theming
 
-- Built-in Moonfin, Neon Pulse, and 8-Bit Hero themes with bundled fonts.
-- A community Theme Store, fetched from the [Moonfin-Client/Themes](https://github.com/Moonfin-Client/Themes) GitHub repo.
-- Server-shared themes through the Moonbase plugin, so a whole server can use the same look.
-- Your theme choice syncs across devices.
+- Built-in Moonfin, Neon Pulse, Glass, and 8-Bit Hero themes with bundled fonts. Glass draws as a sheen, with a tint, a hairline and a top highlight but no blur. Picking a built-in also sets the focus color to that theme's own, and picking any other theme makes the focus color follow it.
+- Community themes from the [Moonfin-Client/Themes](https://github.com/Moonfin-Client/Themes) GitHub repo and themes shared by your server through the Moonbase plugin sit in the same **App Theme** list under Settings > Appearance, marked Community or Server, each with its accent color beside it.
+- **Preview**, under App Theme, tries a theme's colors and fonts without saving it. **Keep** picks it, and **Revert** or Back puts yours back.
+- Themes with their own layout ask before they change yours, and list the settings they'd change. **Use its layout** changes them, and **Restore my previous layout** under App Theme puts back what they replaced. Back works like **Keep mine**, and only a theme you pick yourself ever asks.
+- From a version 2 theme, Roku draws accent titles on the Settings title bar and Home row headings, with the secondary accent on the line under the Watching on MDBList and calendar row headings, edge glow on Settings cards, the classic sidebar and the Atlas bar, text glow on the Settings title bar and details page titles, outlined panels on details pages, nav surfaces and their border line, card focus size and glow, and the theme's scrim color on every details style but Premiere and Quick Look. Pixel themes get square Settings shapes and square cards, and cards also turn square when a theme's card corners are 2 or less. The wide card that opens on focus in Modern and Carousel rows stays rounded. Roku skips the bottom navbar style and the book library style, and Rajdhani body text uses the theme's main font. The full list is under [What each app draws](https://github.com/Moonfin-Client/Plugin/wiki/Themes#what-each-app-draws) in the Plugin wiki.
+- **Screen layouts**: a theme can lay out the details page, a person's page and Home's media bar piece by piece, including in the style of the Moonfin, MakD, Aya or Banner bar. **Use the Theme's Layout**, under the Details and Media Bar Style settings while the theme has a layout for that screen, turns them on, and saying yes to the theme's layout turns it on for you. It turns off again when a sync brings a theme that lays the screen out differently, until you turn it back on or pick the theme here. Kids Mode keeps its own screens.
+- Your theme choice syncs across devices, and a theme the Roku can't find never clears it. To build and share your own, see [Themes](https://github.com/Moonfin-Client/Plugin/wiki/Themes) and [Theme Authoring](https://github.com/Moonfin-Client/Plugin/wiki/Theme-Authoring) in the Plugin wiki.
 
 ## Home screen rows
 
-- A modern rows style, now the default, where the focused item grows into a landscape card with the title, metadata, ratings, and overview. The classic style is still selectable.
+- Three row types. **Carousel**, the default, and **Modern** open the focused item into a landscape card, and Carousel adds a panel with the title's details. **Classic** keeps compact rows with more of them on screen.
+- **A type for each row.** Settings > Appearance > Home Screen > **Row Type** sets one look for all rows, and any row can pick its own there, with its own details. My Media and music rows only come in Modern and Classic.
 - Seerr rows for trending, popular, upcoming, and recent requests.
-- 6 IMDb chart rows and 13 TMDB chart rows.
+- 5 IMDb chart rows and 13 TMDB chart rows.
 - A Watching on MDBList row of what MDBList users are watching right now, with live viewer counts. It needs an MDBList key.
 - Radarr and Sonarr upcoming calendar rows, which leave out what's already on the server and say when each title lands as Today, Tomorrow or In 3 days. They need Moonbase 3.1.0.
 - Favorites, Collections, Genres, Playlists, and Audio rows.
@@ -131,7 +138,7 @@ Requires the [Moonfin server plugin](https://github.com/Moonfin-Client/Plugin), 
 - Rows for one specific collection, genre, or playlist, rather than only a generic row covering all of them.
 - A Rows editor for choosing which rows appear and in what order, with no cap on how many you can have. Rows you have on sit at the top, and the rest wait under headers you open and close. Every collection, genre and playlist on your server can be its own row. IMDb, TMDB, Watching on MDBList, seasonal and Upcoming rows have no switches of their own, and are listed whenever your server can fill them.
 - The whole layout syncs with the plugin rather than just a flat list of row names.
-- **Card Size**, from Small to Grandparents, sizes Classic, Modern and Seerr cards, and **Image Type per Row** picks Poster, Thumbnail or Banner for each Classic row.
+- **Card Size**, from Small to Grandparents, sizes Classic, Modern and Seerr cards, and **Image Type**, on the Row Type screen, picks Poster, Thumbnail or Banner for a Classic row.
 - **Hide Watched**, under Row Options > Recently Added and Released, takes watched titles out of those rows, following your Jellyfin account's Hide played in latest setting.
 - Poster labels a Moonbase admin sets up, like 4K, HDR or Atmos, show on movie and episode posters. Settings > Appearance > Display > **Poster Labels** turns them off.
 - Media Preview plays a short clip or the whole trailer on the focused card of a Modern row.
@@ -143,9 +150,10 @@ Requires the [Moonfin server plugin](https://github.com/Moonfin-Client/Plugin), 
 
 ## Customizable navigation bar
 
-- Show or hide the Shuffle, Genres, and Favorites buttons.
+- **Top Bar Style** has Classic, **Tabline**, with text tabs and an underline, and **Atlas**, where tabs open a panel with shortcuts and artwork. **Sidebar Style** has Classic, **Reel**, a wheel that turns through the destinations, and **Mosaic**, a panel of tiles with library artwork. Both are under Settings > Appearance > Navigation Bar.
+- Show or hide the Surprise Me, Genres, and Favorites buttons.
 - Show or hide the entire library button row for a cleaner home screen, or show every library as its own button with Show Libraries Individually.
-- Choose whether Shuffle pulls from movies only, TV shows only, or both.
+- Choose whether Surprise Me picks from movies only, TV shows only, or both.
 - Pill-shaped design with a subtle rounded background and better contrast.
 - Dynamic library buttons that scroll horizontally once you have five or more libraries.
 - Smooth animations and dynamic scaling across Roku TV and Roku Stick devices.
@@ -154,7 +162,7 @@ Requires the [Moonfin server plugin](https://github.com/Moonfin-Client/Plugin), 
 
 - A left sidebar with expandable icons and text.
 - Quick-access Home and Search buttons.
-- A shuffle dialog with library, genre, and full-random shuffle that shows five random picks.
+- **Surprise Me** asks a few quick questions, like a movie or a show, which genre and how much time you have, then picks something that fits. **Random** skips the questions, and **Not this one** picks again.
 - A genres menu for browsing by category.
 - Dynamic library buttons that populate automatically from your Jellyfin libraries.
 - One-click navigation to any library or collection directly from the sidebar.
@@ -176,6 +184,10 @@ Requires the [Moonfin server plugin](https://github.com/Moonfin-Client/Plugin), 
 - Ratings, genres, runtime, and a quick overview without extra clicks.
 - Smooth crossfade transitions as items change, with matching backdrop images.
 - Filter featured content to movies only, TV shows only, or both.
+- **Auto Advance** moves to the next title every 10 seconds by default. You can change the time or turn it off.
+- **Sort Order** sorts by date added or release date, or shuffles. **Followed Series First** puts shows you've started or favorited at the front.
+- **New Release Banner** labels new series, seasons, episodes and movies, and you pick which of them get a label.
+- Hold OK on a title to play it right away, or press OK to open its page.
 - Sized for comfortable on-TV readability.
 
 ## Playback and media control
@@ -183,7 +195,9 @@ Requires the [Moonfin server plugin](https://github.com/Moonfin-Client/Plugin), 
 - **Trickplay previews while scrubbing**, so you can see where you are landing.
 - **Pre-playback track selection** so you can pick audio and subtitle tracks before playback starts.
 - Player OSD buttons are ordered like the other Moonfin clients and can be rearranged.
-- **Default audio and subtitle languages**, with about 188 languages to choose from, synced both ways with your Jellyfin server.
+- **Default audio and subtitle languages**, with about 188 languages to choose from, synced both ways with your Jellyfin server. **Original Language** plays each title in the language it was made in.
+- **Quick Subtitle Toggle**, off by default, switches subtitles on and off when you press Up with the controls hidden.
+- **Subtitles on Short Rewind**, off by default, shows subtitles after you go back 30 seconds or less, until playback catches up.
 - **HDR10+ support** for HEVC and VP9 video.
 - **Dolby Vision** with SDR and HDR fallback range types.
 - **Manual subtitle synchronization** to adjust subtitle timing offset during playback.
@@ -193,11 +207,13 @@ Requires the [Moonfin server plugin](https://github.com/Moonfin-Client/Plugin), 
 - **Audio and subtitle picks are remembered** for each title and series.
 - **Subtitle downloads** search up to five languages at once.
 - **Transcode Audio Codecs** has the server convert only the audio codecs you pick.
-- **Playback Information** explains in plain words how a file is playing and why it's transcoding.
-- **A skip prompt over the player controls**, with Auto Hide Skip Button, and a Cinema Mode Skip Button for pre-rolls.
+- **Playback Information** explains in plain words how a file is playing and why it's transcoding, including when the server's streaming limit is the reason. **Show Playback Stats** in there keeps live network activity, buffer health, bitrate and rebuffers on screen while you watch.
+- **Playback queue**, a button in the player controls while a playlist plays, shows what's coming and jumps to any of it.
+- **A skip prompt over the player controls**, with Auto Hide Skip Button, and a Cinema Mode Skip Button for pre-rolls. **Cinema Mode for episodes** plays them before TV episodes too.
 - **Automatic playback retry** on buffering or playback failure.
 - **Live TV retry with remux** when direct play fails.
-- **Theme music playback** in the background for shows and movies.
+- **Theme music playback** in the background for shows and movies, and while you browse Home rows with **Theme Music on Home Rows** on.
+- **Restart**, in the long press menu, starts something you're partway through from the beginning.
 - **Updates through the Roku Channel Store**, so a store install stays current on its own.
 - **Player controls rebuilt** to match Moonfin-Core's TV layout, with one row of round buttons, a thinner seek bar and a label for the focused button. Buttons add to favorites, open Cast & Crew and pick a bitrate cap, and chapters open as a row of chapter cards.
 
@@ -208,6 +224,9 @@ Requires the [Moonfin server plugin](https://github.com/Moonfin-Client/Plugin), 
 - Record from the guide or the player, and choose whether a series records all episodes, only new ones, or only episodes you don't have yet.
 - Recordings that missed part of their program get an Incomplete badge, and a program that already started can be recorded now, later or both, through the plugin.
 - Live TV Direct Play plays tuner channels as the transport stream they come in.
+- Opening a channel from the guide while its current program is being recorded asks whether to **Watch from the start** or watch live.
+- **My Recordings** has **Mine** and **Everyone** tabs, shows who else is recording the same thing, and warns you before you cancel or delete something other people are keeping. It needs Moonbase.
+- Holding Up or Down in the guide moves a page at a time.
 
 ## Music
 
@@ -227,10 +246,10 @@ Requires the [Moonfin server plugin](https://github.com/Moonfin-Client/Plugin), 
 
 ## Improved details screen
 
-- **Nine detail styles** under Settings > Appearance > Details Page > Details Screen Style. **Frost**, the default, puts the title in a glass window over its blurred art, with a toolbar of buttons and tabs under it, and follows your theme's colors. **Stage** puts the poster on the left with Play under it, **Premiere** centers the title over a full screen backdrop, and **Quick Look** opens a drawer over the screen you were on. People, albums and playlists open in Modern. A collection opens in the style you picked, with its titles split into Movies, Series and Other. Stage and Premiere give each its own row, Quick Look puts the rows in its drawer, Frost adds a tab for them, and Minimalist puts them behind a button. Stage, Premiere and Frost gather the directors, writers and cast from the titles, and Quick Look names a director and a writer from them. The Options button on a title in Stage, Premiere or Quick Look can take it out of the collection. A big collection loads 50 titles at a time as you move through it, and Play and Shuffle still cover all of it.
-- **A modern detail screen** with a tabbed layout: Episodes, Suggested, Studios with TMDB logos through the plugin, Chapters, Details, and Albums and Tracks for music.
+- **Ten detail styles** under Settings > Appearance > Details Page > Details Screen Style. **Frost**, the default, puts the title in a glass window over its blurred art, with a toolbar of buttons and tabs under it, and follows your theme's colors. **Stage** puts the poster on the left with Play under it, **Premiere** centers the title over a full screen backdrop, **Quick Look** opens a drawer over the screen you were on, and **Marquee** puts tabs over the title, with each part of the page behind its own tab. In Stage, Premiere, Frost and Quick Look, people, albums and playlists open in Modern. Marquee has its own pages for them, and for books and audiobooks. A collection opens in the style you picked, with its titles split into Movies, Series and Other. Stage and Premiere give each its own row, Quick Look puts the rows in its drawer, Frost adds a tab for them, and Minimalist puts them behind a button. Stage, Premiere and Frost gather the directors, writers and cast from the titles, and Quick Look names a director and a writer from them. The Options button on a title in Stage, Premiere or Quick Look can take it out of the collection. A big collection loads 50 titles at a time as you move through it, and Play and Shuffle still cover all of it.
+- **A modern detail screen** with a tabbed layout: Episodes, Cast, More Like This, Studios with TMDB logos through the plugin, Chapters, Details, and Albums and Tracks for music.
 - An Up Next card and pill-style buttons on the modern layout.
-- The classic layout is still selectable, and **Details Screen Backdrop** and **Background Blur** control the backdrop.
+- The classic layout is still selectable, and **Details Screen Backdrop** and **Background Blur** control the backdrop. Frost and Quick Look don't use Background Blur.
 - A cleaner metadata layout covering genres, directors, writers, studios, and runtime.
 - Circular cast photos for improved readability.
 - More information on screen without the clutter.
@@ -240,13 +259,27 @@ Requires the [Moonfin server plugin](https://github.com/Moonfin-Client/Plugin), 
 - A read more toggle, so a long synopsis can be opened rather than being cut off.
 - The action row can be rearranged, so the buttons you use most sit where you want them.
 - Ratings are filtered and ordered by the sources you picked. They show as plain text, or as badges with **Rating Badges** under Details Page > Ratings, and Dolby Vision badges name the profile, like DV P8.
-- A person opens in your detail style, with Display options that sort their credits and group repeated roles.
+- A person opens in your detail style where it has a person page, and otherwise in Modern or Spotlight, with Display options that sort their credits and group repeated roles.
+- **Shuffle Backdrops** and **Backdrop Duration** set how a page's backdrops change while you're on it.
+- **Personal Rating Style** picks how the Rate button works: like or dislike, 5 stars, or a score out of 10, with half and quarter steps.
+- **Show Full Date** shows the whole release date instead of the year, and **Show Original Title** shows the name a title was first released under.
+- Descriptions can be hidden separately on movie, show, season, episode and collection pages.
 - A Reviews section with TMDB reviews through the plugin.
 - A trailer picker for titles with more than one trailer.
 - Collections play as a playlist, in server, release, alphabetical or a custom order saved through the plugin.
 - Playlists can be sorted and filtered without changing them on the server.
 - Spotlight has a File Details card and a version badge.
 - A TV guide that shows channel logos alongside titles.
+
+## Kids Mode
+
+Kids Mode turns Moonfin into a simpler app for a child and locks the way out with a PIN. Turn it on under Settings > Account > **Kids Mode**. The how-to is in the [User Guide](User-Guide#kids-mode).
+
+- **Its own Home**, with Keep watching, new movies, and big **My Shows** and **My Movies** buttons.
+- **Spell it**, an A to Z letter pad on My Shows and My Movies for finding something by its name.
+- **Simple show and movie pages** with a big Play or Keep watching button, round season pictures and numbered episodes.
+- **Its own player**, with big buttons, a star that travels along the progress bar, a **Words on screen** switch for subtitles, and an Up next card.
+- A Moonbase admin can pick which shows and movies a child sees, and which grown-ups they can ask to turn Kids Mode off.
 
 ## UI polish
 
@@ -262,7 +295,9 @@ Requires the [Moonfin server plugin](https://github.com/Moonfin-Client/Plugin), 
 
 - A sign-in screen with Quick Connect and Password, where Quick Connect is the default when the server supports it and shows a QR code a signed-in phone can scan.
 - Who's watching is a carousel, as in Moonfin-Core and Smart-TV, and says under each face whether it's signed in on this device or needs a password or PIN.
-- A Time's up screen when a Jellyfin access schedule ends, and a plain message when the server refuses a sign-in.
+- **Choose an avatar**, in the account switcher, sets your profile picture from a set of people and animals. It needs Moonbase on Jellyfin, Emby or Silo, and an account that's allowed to change its own picture.
+- **Switch User** on the PIN screen, for when someone else picked up the remote.
+- A Time's up screen when a Jellyfin access schedule ends, which counts down the last hour until you can watch again, and a plain message when the server refuses a sign-in.
 - Ratings that follow the sources chosen in the plugin, including TMDB episode ratings and extra sources like Letterboxd and MDBList on detail screens.
 - Much faster search, since posters load after the results render.
 - **Smart Search**: type a few words describing what you want, and a Smart Search row leads the results, plus a Smart Search on Seerr row for titles you don't have. A server admin turns it on in Moonbase, and it works on Plex through Moonbase for Plex.

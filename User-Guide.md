@@ -12,7 +12,7 @@ How to use Moonfin on a Roku day to day: the remote inside the player, typing, f
 | Instant Replay | Same as Rewind |
 | Play/Pause | Play or pause |
 | OK | Play or pause, and bring up the controls |
-| Up / Down | Bring up the controls with the progress bar focused, or the skip prompt when one is showing |
+| Up / Down | Bring up the controls with the progress bar focused, or the skip prompt when one is showing. With **Quick Subtitle Toggle** on, Up switches subtitles on and off instead while the controls are hidden, except on Live TV |
 | Back | Close whatever is open first, then hide the controls, then leave the player |
 
 When a **Skip Intro**, **Skip Credits** or **Up Next** prompt is on screen, OK takes it. With the controls up, the skip prompt sits just above the progress bar, and Up from the bar reaches it. Down from the bar moves to the buttons.
@@ -23,9 +23,10 @@ The skip lengths, **Seek Step** and **Pause While Scrubbing** are under Settings
 
 - Before pressing Play, the movie or episode page lets you pick the audio and subtitle track. Your pick is remembered for that title, and for the rest of a series on an episode.
 - Inside the player, use the audio and subtitle buttons in the controls.
-- Defaults live under Settings > Playback > **Audio** (default and fallback language, audio description) and **Subtitles** (Subtitle Mode, default and fallback language, prefer SDH).
+- Defaults live under Settings > Playback > **Audio** (default and fallback language, **Original Language** to hear each title as it was made, audio description) and **Subtitles** (Subtitle Mode, default and fallback language, prefer SDH).
 - **Secondary Subtitles**, under Settings > Playback > Subtitles, shows a second text track above the first. The Subtitles button then asks whether you're picking the primary or the secondary track.
-- Subtitles out of step with the picture: open the subtitle menu in the player controls, choose **Offset** and nudge it until it matches.
+- Subtitles out of step with the picture: open the subtitle menu in the player controls, choose **Offset** and nudge it until it matches. On Silo, **Sync to audio** in the same menu has the server line them up for you.
+- Missed a line? Turn on **Subtitles on Short Rewind** under Settings > Playback > Subtitles. With subtitles off, going back 30 seconds or less shows them until playback catches up.
 
 ### Skipping intros, what plays next, and stopping
 
@@ -34,13 +35,15 @@ Under Settings > Playback > **Skipping & Autoplay**:
 - **Intro Segments**, **Outro Segments** and the other segment rows decide whether each part is skipped on its own, offered as a button, or left alone. **Auto Hide Skip Button** hides the button after a few seconds.
 - **Next Up Display** and **Up Next Card Timeout** control the countdown at the end of an episode, and **Replace Skip Outro with Next Up Display** merges the two prompts.
 - **Still Watching Prompt** and **Autoplay Episode Limit** stop a series from running all night.
-- **Cinema Mode** plays trailers or pre-rolls before a film when the server provides them, and **Cinema Mode Skip Button** offers a Skip button for each one.
+- **Cinema Mode** plays trailers or pre-rolls before a film when the server provides them, and **Cinema Mode Skip Button** offers a Skip button for each one. **Cinema Mode for episodes** plays them before TV episodes too.
 
-The **Episodes** button in the player controls opens the season that's playing, so you can jump to another episode without leaving the player.
+The **Episodes** button in the player controls opens the season that's playing, so you can jump to another episode without leaving the player. While a playlist plays, **Playback queue** shows the rest of it, and picking a title jumps there.
 
 ### Live TV
 
 On channels that keep a rewind window, Left and Right skip back and forward inside it, and **Jump to Live** in the controls takes you back to live. The **Record** button in the controls records the program airing now or its series. Up opens the channel changer.
+
+If the program on a channel is being recorded, opening the channel from the guide asks whether to **Watch from the start** or **Watch channel live**. In the guide, hold Up or Down to move a page at a time. With Moonbase, the recordings screen has **Mine** and **Everyone** tabs, so yours don't get lost among everyone else's.
 
 ### Picture problems while playing
 
@@ -51,7 +54,7 @@ Under Settings > Playback > Quality & Decoding:
 - **Compatibility** and **Force Transcoding** make the server convert everything, for the rare Roku that misreports what it can play.
 - **Video Codec Support** and **Video Profile Level Support** are the manual overrides behind that.
 
-If you want to know why something is transcoding, open **Playback Information** from the player controls. It says in plain words why, like a codec the Roku can't play or a bitrate over your limit.
+If you want to know why something is transcoding, open **Playback Information** from the player controls. It says in plain words why, like a codec the Roku can't play or a bitrate over your limit. **Show Playback Stats** in there keeps live network and buffer numbers on screen while you watch.
 
 ## Typing on a Roku
 
@@ -70,7 +73,7 @@ On a Jellyfin server, Quick Connect avoids typing a password at all, see [Gettin
 
 - **Search** on the navigation bar searches every connected server, and Seerr when it's set up. Posters load after the results, so it's fast. When a server admin has turned on Smart Search in Moonbase, a few words describing what you want bring up a **Smart Search** row first, and **Smart Search on Seerr** for titles you don't have.
 - **In-library search** finds something inside one library without leaving it, and the **Sort & Filter** dialog there matches the other Moonfin apps.
-- **Shuffle** shows five random picks from a library, a genre, or everything. **Genres** browses by category. Both buttons can be shown or hidden under Settings > Appearance > Navigation Bar.
+- **Surprise Me** helps when you can't decide. Answer a few quick questions, like a movie or a show and how much time you have, and it picks something that fits. **Random** skips the questions, and **Not this one** picks again. **Genres** browses by category. Both buttons can be shown or hidden under Settings > Appearance > Navigation Bar.
 - **Display**, in a library's header, picks vertical or horizontal scrolling, Poster, Thumbnail or Banner cards, and the poster size. **Folder View** sits under its Alphabet bar row and lists the library one folder at a time.
 - **Group By** splits a movie or TV library by decade, genre, parental rating or studio. **Video Library Style**, **Music Library Style** and **Titles Under Posters** are under Settings > Appearance > Libraries.
 - **Live TV** has a full screen guide with channel logos, and recordings play with a single press.
@@ -150,24 +153,39 @@ On a Silo server, the navigation bar's **Watch Parties** button opens Silo's own
 
 | You want to change | Go to |
 |---|---|
-| Colors and overall look | Settings > Appearance > **App Theme** (built-in looks, the Theme Store and server-shared themes) and **Colors** |
+| Colors and overall look | Settings > Appearance > **App Theme** (built-in looks, community themes and themes shared by your server) and **Colors**. **Preview**, under App Theme, tries one first |
+| Let a theme lay out the details page and the media bar | **Use the Theme's Layout** in the Details and Media Bar Style settings, shown while your theme has a layout for that screen. **Restore my previous layout** under App Theme puts your own layout back. See [Themes](https://github.com/Moonfin-Client/Plugin/wiki/Themes) in the Plugin wiki |
 | Backdrop blur and watched badges | Settings > Appearance: **Browsing Background Blur** and **Watched Indicators** |
 | The clock and how dates read | Settings > General > **Clock Display** and **Date Format** |
-| Where the navigation bar sits and what's on it | Settings > Appearance > **Navigation Bar**: top bar or sidebar, color and opacity, and which buttons show |
-| The big banner at the top of Home | Settings > Appearance > Home Screen > **Media Bar**: six styles or off, sources, and what it shows |
+| Where the navigation bar sits and what's on it | Settings > Appearance > **Navigation Bar**: top bar or sidebar, the bar's style (Tabline and Atlas for the top bar, Reel and Mosaic for the sidebar), color and opacity, and which buttons show |
+| The big banner at the top of Home | Settings > Appearance > Home Screen > **Media Bar**: six styles or off, sources, sort order, and what it shows. Turn off **Auto Advance** there to stop it moving from title to title |
 | Which rows are on Home and in what order | Settings > Appearance > Home Screen > **Rows**, where every collection, genre and playlist can be its own row, and **Row Options** for each kind of row |
-| Classic or modern rows and detail pages | Settings > Appearance > Home Screen > **Row Type**, and Settings > Appearance > Details Page > **Details Screen Style**, where Frost is the default |
-| How big Home's cards are, and posters, thumbnails or banners per row | Settings > Appearance > Home Screen > **Card Size**, and **Image Type per Row** for Classic rows |
+| Classic, Modern or Carousel rows, and the details page style | Settings > Appearance > Home Screen > **Row Type**, for all rows or one at a time, and Settings > Appearance > Details Page > **Details Screen Style**, where Frost is the default |
+| How big Home's cards are, and posters, thumbnails or banners per row | Settings > Appearance > Home Screen > **Card Size**, and **Image Type** on the **Row Type** screen for Classic rows |
 | Labels like 4K and HDR on posters | Settings > Appearance > Display > **Poster Labels** |
-| Spoilers | Settings > Appearance > Home Screen > **Hide Media Description** and **Prefer Thumbnails**, and the matching toggles under Details Page |
-| Theme music on detail pages | Settings > Appearance > Details Page > **Theme Music** |
+| Spoilers | Settings > Appearance > Home Screen > **Hide Media Description** and **Prefer Thumbnails**, and the matching toggles under Details Page, where descriptions can be hidden for movies, shows, seasons, episodes or collections |
+| Full dates, original titles and how you rate things | Settings > Appearance > Details Page: **Show Full Date**, **Show Original Title** and **Personal Rating Style** |
+| Theme music on detail pages and Home | Settings > Appearance > Details Page > **Theme Music**, with **Theme Music on Home Rows** beside it |
 | Holiday effects on Home | Settings > Appearance > **Seasonal Effects** |
 
 As you change a setting, the live preview beside the list redraws the screen it affects, and Right from the list switches scenes. With the Moonbase plugin these choices sync to your other devices.
 
+## Kids Mode
+
+Open Settings > Account > **Kids Mode** and choose a 4-digit PIN. You pick a new PIN every time you turn it on. While it's on:
+
+- Home shows Keep watching, new movies, and big **My Shows** and **My Movies** buttons. Search opens My Shows, where **Spell it** has an A to Z letter pad.
+- Shows and movies open on simple pages with a big Play button, and the player has big buttons, a star on the progress bar and an Up next card.
+- Live TV, Seerr, the Calendar, Watch Parties and the Libraries button leave the navigation bar.
+- Settings shrinks to **Exit Kids Mode**, where the PIN brings the full app back. Wrong PINs make you wait before you can try again.
+
+With Moonbase, an admin can pick which shows and movies a child sees, and which grown-ups they can ask. Settings then also has an **Ask** button with their names, which sends them a message, and Kids Mode turns off if one of them says yes from their own device.
+
+Kids Mode stays on the Roku you turned it on for, even if someone switches users, and your own layout comes back when you leave it. Keep watching comes from the account's own history, so anything a grown-up started on that account can show up there. Use **Parental Controls**, also under Settings > Account, to block ratings.
+
 ## More than one server
 
-Sign in to each server from the server screen. With Settings > Appearance > Libraries > **Multi-Server Libraries** on, everything from your Jellyfin and Emby servers shows together and plays from whichever server has it. Your avatar on the navigation bar switches between users and servers, and **Sign Out** there also takes that account off the list.
+Sign in to each server from the server screen. With Settings > Appearance > Libraries > **Multi-Server Libraries** on, everything from your Jellyfin and Emby servers shows together and plays from whichever server has it. Your avatar on the navigation bar switches between users and servers, and **Sign Out** there also takes that account off the list. **Choose an avatar** there sets your profile picture, when Moonbase is on a Jellyfin, Emby or Silo server and your account can change its own picture.
 
 ## When something goes wrong
 
